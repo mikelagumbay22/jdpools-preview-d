@@ -1,0 +1,21 @@
+# apex -> www
+https://jdpoolsoutdoorliving.com/*  https://www.jdpoolsoutdoorliving.com/:splat  301!
+
+# Draft E: each route is prerendered to its own HTML file, so the clean URLs rewrite exactly as in Draft D.
+/about      /about.html      200
+/services   /services.html   200
+/projects   /projects.html   200
+/contact    /contact.html    200
+/thanks     /thanks.html     200
+
+# send leftover .html addresses to the clean URLs
+/index.html    /            301
+/about.html    /about       301
+/services.html /services    301
+/projects.html /projects    301
+/contact.html  /contact     301
+/thanks.html   /thanks      301
+
+# SPA fallback. Unknown paths get the prerendered 404 page, which boots the React app (router shows "Page not found")
+# with a real 404 status. Plain SPA alternative if ever wanted:  /*  /index.html  200
+/*          /404.html        404
